@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ШІ поруч — Штучний інтелект у повсякденному житті людини</title>
+  <meta name="description" content="Дізнайтеся, як штучний інтелект допомагає у побуті, роботі, навчанні, здоров'ї та творчості щодня. Інтерактивний ШІ-консультант прямо на сторінці.">
+
+  <!-- Google Fonts з підтримкою кирилиці -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,500;1,400;1,600&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS та Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Власні стилі -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ==================== ШАПКА (HEADER + NAVBAR) ==================== -->
+  <header class="site-header fixed-top" id="siteHeader">
+    <nav class="navbar navbar-expand-lg navbar-light" id="mainNav" aria-label="Головна навігація">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#hero">
+          <span class="brand-logo" aria-hidden="true">
+            <span class="brand-orbit"></span>
+            <i class="bi bi-cpu-fill"></i>
+          </span>
+          <span class="brand-text">ШІ<span class="text-accent">.Поруч</span></span>
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Відкрити меню">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2">
+            <li class="nav-item">
+              <a class="nav-link active" href="#hero">Головна</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#spheres">Сфери життя</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#day-timeline">Один день із ШІ</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#consultant">ШІ-Консультант</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#faq">Питання</a>
+            </li>
+          </ul>
+
+          <div class="d-flex align-items-center gap-2">
+            <a href="#consultant" class="btn btn-glow btn-sm px-3 py-2">
+              <i class="bi bi-stars me-1"></i> Запитати ШІ
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ==================== ПЕРШИЙ ЕКРАН (АНІМОВАНИЙ HERO) ==================== -->
+    <section id="hero" class="hero-section d-flex align-items-center position-relative overflow-hidden">
+      <!-- Інтерактивний Canvas з нейромережею -->
+      <canvas id="neuralCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+
+      <!-- Анімовані світлові орби та сітка -->
+      <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-3" aria-hidden="true"></div>
+      <div class="hero-grid-overlay" aria-hidden="true"></div>
+
+      <div class="container position-relative z-2 py-5 mt-4">
+        <div class="row align-items-center g-5">
+          <!-- Ліва колонка: Заголовок, опис, кнопки та метрики (Flexbox) -->
+          <div class="col-lg-6">
+            <div class="hero-badge d-inline-flex align-items-center gap-2 mb-3 reveal-up">
+              <span class="pulse-dot"></span>
+              <span>Технології майбутнього вже у вашій кишені</span>
+            </div>
+
+            <h1 class="hero-title mb-4 reveal-up delay-1">
+              Штучний інтелект у
+              <span class="gradient-text d-block">
+                <span id="typedWord">повсякденному житті</span><span class="typed-cursor" aria-hidden="true">|</span>
+              </span>
+            </h1>
+
+            <p class="hero-subtitle mb-4 reveal-up delay-2">
+              Від ранкового планування та перекладу в реальному часі до розумного дому,
+              турботи про здоров'я й персонального навчання. Дізнайтеся, як ШІ економить
+              до <strong>2 годин щодня</strong> та стає вашим надійним помічником.
+            </p>
+
+            <div class="hero-actions d-flex flex-wrap gap-3 mb-5 reveal-up delay-3">
+              <a href="#consultant" class="btn btn-primary-gradient btn-lg px-4 py-3">
+                <i class="bi bi-chat-dots-fill me-2"></i>Спробувати ШІ-консультанта
+              </a>
+              <a href="#spheres" class="btn btn-glass btn-lg px-4 py-3">
+                <i class="bi bi-compass me-2"></i>Огляд можливостей
+              </a>
+            </div>
+
+            <!-- Статистика у Flexbox -->
+            <div class="hero-stats d-flex flex-wrap gap-4 reveal-up delay-4">
+              <div class="stat-item">
+                <div class="stat-value"><span class="counter" data-target="84">0</span>%</div>
+                <div class="stat-label">користувачів щодня взаємодіють із ШІ</div>
+              </div>
+              <div class="stat-divider d-none d-sm-block"></div>
+              <div class="stat-item">
+                <div class="stat-value"><span class="counter" data-target="120">0</span> хв</div>
+                <div class="stat-label">середня економія часу на день</div>
+              </div>
+              <div class="stat-divider d-none d-sm-block"></div>
+              <div class="stat-item">
+                <div class="stat-value">24/7</div>
+                <div class="stat-label">доступність розумного помічника</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Права колонка: Анімована 3D-вітрина ядра ШІ з плаваючими картками -->
+          <div class="col-lg-6">
+            <div class="hero-visual-wrapper mx-auto">
+              <!-- Центральне пульсуюче ядро -->
+              <div class="ai-core">
+                <div class="core-ring ring-outer"></div>
+                <div class="core-ring ring-middle"></div>
+                <div class="core-ring ring-inner"></div>
+                <div class="core-center">
+                  <i class="bi bi-stars"></i>
+                  <span>AI Core</span>
+                </div>
+              </div>
+
+              <!-- Плаваючі картки сценаріїв -->
+              <div class="floating-card card-top-left">
+                <div class="fc-icon bg-cyan"><i class="bi bi-house-heart"></i></div>
+                <div>
+                  <div class="fc-title">Розумний дім</div>
+                  <div class="fc-meta">Економія енергії -28%</div>
+                </div>
+              </div>
+
+              <div class="floating-card card-top-right">
+                <div class="fc-icon bg-violet"><i class="bi bi-translate"></i></div>
+                <div>
+                  <div class="fc-title">Живий переклад</div>
+                  <div class="fc-meta">100+ мов без бар'єрів</div>
+                </div>
+              </div>
+
+              <div class="floating-card card-bottom-left">
+                <div class="fc-icon bg-emerald"><i class="bi bi-heart-pulse"></i></div>
+                <div>
+                  <div class="fc-title">Здоров'я та сон</div>
+                  <div class="fc-meta">Персональний трекер</div>
+                </div>
+              </div>
+
+              <div class="floating-card card-bottom-right">
+                <div class="fc-icon bg-amber"><i class="bi bi-lightning-charge"></i></div>
+                <div>
+                  <div class="fc-title">Швидкі нотатки</div>
+                  <div class="fc-meta">Резюме зустрічі за 3 с</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Індикатор скролу вниз -->
+      <a href="#spheres" class="scroll-indicator" aria-label="Прокрутити до розділу сфери життя">
+        <span class="mouse-wheel"></span>
+      </a>
+    </section>
+
+    <!-- ==================== СФЕРИ ЖИТТЯ (CSS GRID + BOOTSTRAP) ==================== -->
+    <section id="spheres" class="section-padding position-relative">
+      <div class="container">
+        <div class="section-header text-center mx-auto mb-5">
+          <span class="section-tag">Де працює ШІ</span>
+          <h2 class="section-title mt-2 mb-3">6 сфер, які штучний інтелект <span class="editorial-italic">змінює</span> вже сьогодні</h2>
+          <p class="section-desc">
+            Більше не потрібно бути програмістом, щоб користуватися нейромережами. Вони непомітно працюють у ваших звичних застосунках.
+          </p>
+        </div>
+
+        <!-- Фільтр-кнопки (Flexbox) -->
+        <div class="filter-bar d-flex flex-wrap justify-content-center gap-2 mb-4" role="tablist" aria-label="Фільтр сфер використання ШІ">
+          <button class="filter-btn active" data-filter="all">Усі сфери</button>
+          <button class="filter-btn" data-filter="home">Побут і дім</button>
+          <button class="filter-btn" data-filter="work">Робота і навчання</button>
+          <button class="filter-btn" data-filter="health">Здоров'я і дозвілля</button>
+        </div>
+
+        <!-- Картки у CSS Grid -->
+        <div class="spheres-grid" id="spheresGrid">
+          <article class="sphere-card" data-category="home">
+            <div class="sphere-icon icon-cyan"><i class="bi bi-house-gear"></i></div>
+            <h3>Розумний дім та побут</h3>
+            <p>Термостати вивчають ваш графік, робот-пилосос будує карту кімнат, а холодильник підказує рецепти з наявних продуктів.</p>
+            <ul class="sphere-examples">
+              <li>Автоматичне освітлення і клімат</li>
+              <li>Голосове керування технікою</li>
+            </ul>
+          </article>
+
+          <article class="sphere-card" data-category="work">
+            <div class="sphere-icon icon-violet"><i class="bi bi-briefcase"></i></div>
+            <h3>Робота та продуктивність</h3>
+            <p>Написання листів, конспекти онлайн-дзвінків, аналіз таблиць і генерація презентацій займають лічені хвилини замість годин.</p>
+            <ul class="sphere-examples">
+              <li>Розумний пошук і саммарі документів</li>
+              <li>Планування дня та пріоритетів</li>
+            </ul>
+          </article>
+
+          <article class="sphere-card" data-category="work">
+            <div class="sphere-icon icon-blue"><i class="bi bi-mortarboard"></i></div>
+            <h3>Освіта та іноземні мови</h3>
+            <p>Персональний репетитор пояснить складну тему простими словами, перевірить есе та проведе діалог іноземною мовою.</p>
+            <ul class="sphere-examples">
+              <li>Адаптивні тренажери слів</li>
+              <li>Покрокові розв'язання задач</li>
+            </ul>
+          </article>
+
+          <article class="sphere-card" data-category="health">
+            <div class="sphere-icon icon-emerald"><i class="bi bi-activity"></i></div>
+            <h3>Здоров'я та самопочуття</h3>
+            <p>Смарт-годинники аналізують пульс, рівень стресу та фази сну, а мобільні застосунки формують безпечні плани тренувань.</p>
+            <ul class="sphere-examples">
+              <li>Аналіз активності та відновлення</li>
+              <li>Нагадування про воду й перерви</li>
+            </ul>
+          </article>
+
+          <article class="sphere-card" data-category="home">
+            <div class="sphere-icon icon-amber"><i class="bi bi-wallet2"></i></div>
+            <h3>Фінанси та покупки</h3>
+            <p>Банківські алгоритми миттєво блокують шахрайські транзакції, групують витрати за категоріями та допомагають заощаджувати.</p>
+            <ul class="sphere-examples">
+              <li>Прогноз щомісячного бюджету</li>
+              <li>Захист карток у реальному часі</li>
+            </ul>
+          </article>
+
+          <article class="sphere-card" data-category="health">
+            <div class="sphere-icon icon-pink"><i class="bi bi-film"></i></div>
+            <h3>Творчість, подорожі й дозвілля</h3>
+            <p>Маршрути відпустки за вашими інтересами, обробка фото в один клік, рекомендації музики та фільмів під настрій.</p>
+            <ul class="sphere-examples">
+              <li>Персональні добірки контенту</li>
+              <li>Переклад меню та вивісок через камеру</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ОДИН ДЕНЬ ІЗ ШІ (BOOTSTRAP GRID + FLEXBOX) ==================== -->
+    <section id="day-timeline" class="section-padding section-alt">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-5">
+            <span class="section-tag">Реальний сценарій</span>
+            <h2 class="section-title mt-2 mb-3">Звичайний день людини <span class="editorial-italic">разом із ШІ</span></h2>
+            <p class="section-desc mb-4">
+              Штучний інтелект не замінює людину — він забирає на себе рутину, залишаючи більше простору для живого спілкування, відпочинку та ідей.
+            </p>
+
+            <!-- Переваги у Bootstrap Grid -->
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <div class="mini-benefit">
+                  <i class="bi bi-shield-check text-cyan"></i>
+                  <h4>Менше стресу</h4>
+                  <p>Жодних забутих справ чи хаосу в дедлайнах.</p>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="mini-benefit">
+                  <i class="bi bi-clock-history text-violet"></i>
+                  <h4>Більше вільного часу</h4>
+                  <p>Швидкі рішення для побутових питань.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="timeline-list d-flex flex-column gap-3">
+              <div class="timeline-card d-flex align-items-start gap-3">
+                <div class="time-badge">07:30</div>
+                <div>
+                  <h5>Розумний підйом та маршрут</h5>
+                  <p class="mb-0">Годинник будить у легкій фазі сну, а навігатор автоматично прокладає об'їзд заторів з урахуванням погоди.</p>
+                </div>
+              </div>
+
+              <div class="timeline-card d-flex align-items-start gap-3">
+                <div class="time-badge">11:00</div>
+                <div>
+                  <h5>Асистент на роботі чи навчанні</h5>
+                  <p class="mb-0">ШІ розшифровує голосову нараду, виділяє головні завдання та готує чернетку відповіді клієнту українською або англійською.</p>
+                </div>
+              </div>
+
+              <div class="timeline-card d-flex align-items-start gap-3">
+                <div class="time-badge">18:45</div>
+                <div>
+                  <h5>Ідея вечері за 10 секунд</h5>
+                  <p class="mb-0">Ви фотографуєте продукти в холодильнику — консультант пропонує 3 збалансовані рецепти на 20 хвилин приготування.</p>
+                </div>
+              </div>
+
+              <div class="timeline-card d-flex align-items-start gap-3">
+                <div class="time-badge">21:30</div>
+                <div>
+                  <h5>Практика мови та відпочинок</h5>
+                  <p class="mb-0">15-хвилинний діалог з ШІ-тьютором перед сном і автоматичне приглушення світла у спальні для якісного відновлення.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ІНТЕРАКТИВНИЙ ШІ-КОНСУЛЬТАНТ ==================== -->
+    <section id="consultant" class="section-padding position-relative">
+      <div class="container">
+        <div class="section-header text-center mx-auto mb-5">
+          <span class="section-tag">Інтерактивний помічник</span>
+          <h2 class="section-title mt-2 mb-3">Поспілкуйтеся з ШІ-консультантом <span class="editorial-italic">просто зараз</span></h2>
+          <p class="section-desc">
+            Оберіть тему або поставте власне запитання — консультант підкаже конкретні сценарії, як застосувати ШІ у вашому повсякденному житті.
+          </p>
+        </div>
+
+        <div class="consultant-shell mx-auto">
+          <!-- Ліва панель: Теми та налаштування (Flexbox) -->
+          <aside class="consultant-sidebar d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex align-items-center gap-2 mb-3">
+                <span class="ai-avatar"><i class="bi bi-robot"></i></span>
+                <div>
+                  <div class="fw-bold text-heading">Соломія AI</div>
+                  <div class="small text-emerald"><i class="bi bi-circle-fill me-1" style="font-size: 0.5rem;"></i>Онлайн-консультант</div>
+                </div>
+              </div>
+
+              <p class="small text-muted-custom mb-3">Швидкі запити для старту:</p>
+
+              <div class="quick-prompts d-flex flex-column gap-2">
+                <button class="prompt-chip" data-prompt="Як ШІ може допомогти мені планувати день та економити час?">
+                  <i class="bi bi-calendar2-check"></i> Планування дня
+                </button>
+                <button class="prompt-chip" data-prompt="Що можна приготувати на вечерю за допомогою ШІ?">
+                  <i class="bi bi-egg-fried"></i> Рецепти та харчування
+                </button>
+                <button class="prompt-chip" data-prompt="Як використовувати ШІ для вивчення англійської мови?">
+                  <i class="bi bi-translate"></i> Вивчення мов
+                </button>
+                <button class="prompt-chip" data-prompt="Як ШІ допомагає стежити за здоров'ям і сном?">
+                  <i class="bi bi-heart-pulse"></i> Здоров'я та спорт
+                </button>
+                <button class="prompt-chip" data-prompt="Чи безпечно ділитися даними з ШІ-сервісами?">
+                  <i class="bi bi-shield-lock"></i> Безпека та приватність
+                </button>
+              </div>
+            </div>
+
+            <div class="sidebar-note mt-4">
+              <div class="small fw-semibold text-heading mb-1"><i class="bi bi-info-circle me-1 text-cyan"></i>Демо-режим</div>
+              <p class="small mb-0 text-muted-custom">Локальний інтерактивний консультант на JavaScript — працює миттєво без реєстрації.</p>
+            </div>
+          </aside>
+
+          <!-- Права панель: Вікно чату -->
+          <div class="consultant-chat d-flex flex-column">
+            <div class="chat-header d-flex align-items-center justify-content-between">
+              <div class="d-flex align-items-center gap-2">
+                <span class="premium-pill">Персональні поради</span>
+                <span class="small text-muted-custom d-none d-sm-inline">Відповідає українською</span>
+              </div>
+              <button type="button" class="btn btn-sm btn-apple-reset" id="clearChatBtn" title="Очистити історію чату">
+                <i class="bi bi-arrow-counterclockwise me-1"></i>Новий діалог
+              </button>
+            </div>
+
+            <div class="chat-messages flex-grow-1" id="chatMessages" aria-live="polite">
+              <div class="message message-ai">
+                <div class="msg-avatar"><i class="bi bi-stars"></i></div>
+                <div class="msg-bubble">
+                  Вітаю! Я ваш ШІ-консультант. Запитайте мене, як штучний інтелект може допомогти саме вам: у побуті, на роботі, у навчанні, фінансах чи плануванні подорожей.
+                </div>
+              </div>
+            </div>
+
+            <form class="chat-input-form d-flex gap-2" id="chatForm">
+              <label for="chatInput" class="visually-hidden">Ваше запитання до ШІ-консультанта</label>
+              <input
+                type="text"
+                id="chatInput"
+                class="form-control chat-input"
+                placeholder="Напишіть запитання, наприклад: як почати користуватися ШІ?"
+                autocomplete="off"
+                required
+              >
+              <button type="submit" class="btn btn-primary-gradient px-4" aria-label="Надіслати повідомлення">
+                <i class="bi bi-send-fill"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ПОРАДИ ЩОДО БЕЗПЕКИ ТА FAQ (BOOTSTRAP ACCORDION) ==================== -->
+    <section id="faq" class="section-padding section-alt">
+      <div class="container">
+        <div class="row g-5 align-items-start">
+          <div class="col-lg-5">
+            <span class="section-tag">Важливо знати</span>
+            <h2 class="section-title mt-2 mb-3">Безпека та <span class="editorial-italic">часті запитання</span></h2>
+            <p class="section-desc mb-4">
+              ШІ — потужний інструмент, але важливо користуватися ним усвідомлено. Зібрали головні правила та відповіді на популярні міфи.
+            </p>
+            <div class="safety-box">
+              <h5><i class="bi bi-lock-fill text-cyan me-2"></i>Золоте правило приватності</h5>
+              <p class="mb-0">Ніколи не передавайте у публічні чат-боти паролі, номери банківських карток, паспортні дані чи конфіденційні документи компанії.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="accordion custom-accordion" id="faqAccordion">
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">
+                    Чи замінить штучний інтелект людину на роботі?
+                  </button>
+                </h3>
+                <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    У більшості професій ШІ бере на себе рутинні завдання — пошук інформації, чернетки текстів, зведення таблиць. Виграють ті спеціалісти, які використовують ШІ як підсилювач власної експертизи та креативності.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">
+                    Чи можна сліпо довіряти всім відповідям ШІ?
+                  </button>
+                </h3>
+                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    Ні. Мовні моделі іноді можуть помилятися або вигадувати факти («галюцинації»). Важливі цифри, медичні поради та юридичні деталі варто перевіряти в першоджерелах або у фахівців.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">
+                    З чого найпростіше почати знайомство з ШІ новачку?
+                  </button>
+                </h3>
+                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    Почніть з простих щоденних задач: попросіть скласти список покупок на тиждень, пояснити складний термін простими словами, перекласти лист або запропонувати план вихідних у вашому місті.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">
+                    Як правильно ставити запитання (промпти) ШІ?
+                  </button>
+                </h3>
+                <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    Використовуйте формулу: <strong>Роль + Завдання + Контекст + Формат</strong>. Наприклад: «Ти фітнес-тренер. Склади 20-хвилинну ранкову зарядку для роботи за комп'ютером у вигляді короткого списку».
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== ПІДВАЛ (FOOTER) ==================== -->
+  <footer class="site-footer py-4">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+        <div class="d-flex align-items-center gap-2">
+          <i class="bi bi-cpu-fill text-cyan"></i>
+          <span class="fw-semibold text-heading">ШІ.Поруч</span>
+          <span class="text-muted-custom">— лендінг про штучний інтелект у житті людини</span>
+        </div>
+        <div class="d-flex align-items-center gap-3 small">
+          <a href="#hero" class="footer-link">Наверх <i class="bi bi-arrow-up"></i></a>
+          <span class="text-muted-custom">© 2026 Усі права захищено</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Власна логіка JS -->
+  <script src="script.js"></script>
+</body>
+</html>
